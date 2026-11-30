@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Chaotic Chemistry</title>
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);--bg:#eef5fd;--bg2:#dcebfb;--surface:#fff;--text:#08142e;--muted:#44587a;--accent:#0a7f9a;--ink:#fff;--line:#c8d8ee;--hdr:rgba(238,245,253,.88);--glow:rgba(10,127,154,.3)}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){color-scheme:dark;--bg:#040a1d;--bg2:#08183a;--surface:#0a1936;--text:#f4f8ff;--muted:#9db0d1;--accent:#22d3ee;--ink:#03121f;--line:#15305c;--hdr:rgba(4,10,29,.86);--glow:rgba(34,211,238,.35)}}
+:root[data-theme="dark"]{color-scheme:dark;--bg:#040a1d;--bg2:#08183a;--surface:#0a1936;--text:#f4f8ff;--muted:#9db0d1;--accent:#22d3ee;--ink:#03121f;--line:#15305c;--hdr:rgba(4,10,29,.86);--glow:rgba(34,211,238,.35)}
+*,*::before,*::after{box-sizing:inherit}
+html{scroll-behavior:smooth;scroll-padding-top:calc(env(safe-area-inset-top,0px) + 76px)}
+body{margin:0;background:var(--bg);color:var(--text);font-family:Outfit,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;line-height:1.6}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:30;background:var(--hdr);backdrop-filter:blur(12px)}
+a:focus-visible,button:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+header{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;background:var(--hdr);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+.in{max-width:1100px;margin:auto;padding:.7rem 1.25rem;display:flex;align-items:center;justify-content:space-between;gap:1rem}
+.brand{display:flex;align-items:center;gap:.7rem;color:var(--text);text-decoration:none;font-weight:800;line-height:1.05;letter-spacing:.02em;text-transform:uppercase}
+.brand svg{width:44px;height:44px;flex:none}
+.links{display:flex;gap:2rem}
+.links a{color:var(--text);text-decoration:none;font-weight:600}
+.links a:hover,.links a.on{color:var(--accent)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:.6rem;background:var(--accent);color:var(--ink);font:inherit;font-weight:800;padding:.9rem 1.8rem;border-radius:999px;text-decoration:none;border:0;cursor:pointer;box-shadow:0 0 28px var(--glow)}
+.btn.sm{padding:.55rem 1.4rem}
+.hero{position:relative;overflow:hidden;min-height:min(86vh,720px);display:flex;align-items:center;background:radial-gradient(ellipse at 78% 45%,var(--bg2),var(--bg) 62%)}
+.wrap{max-width:1100px;margin:auto}
+.hero .wrap{position:relative;z-index:1;width:100%;padding:3rem 1.25rem}
+h1{margin:0;font-size:clamp(3rem,11vw,7rem);line-height:.95;font-weight:800;letter-spacing:-.02em;text-transform:uppercase}
+h1 span{display:block;color:var(--accent)}
+.tag{font-size:clamp(1.2rem,3vw,2rem);font-weight:800;margin:1.4rem 0 2.2rem}
+.mol{position:absolute;right:-3%;top:50%;width:min(52vw,560px);aspect-ratio:1;transform:translateY(-50%);pointer-events:none}
+.mol i{position:absolute;border-radius:50%;left:var(--x);top:var(--y);width:var(--s);height:var(--s);background:radial-gradient(circle at 35% 30%,#c4ecff,#2f7bff 45%,#0b2a8f);box-shadow:0 0 40px var(--glow)}
+.mol i.core{box-shadow:0 0 90px 10px var(--glow),inset 0 0 40px rgba(255,255,255,.25)}
+.mol b{position:absolute;height:6px;border-radius:6px;left:58%;top:56%;width:var(--w);transform-origin:0 50%;transform:rotate(var(--r));background:linear-gradient(90deg,#3f8cff,#22d3ee);opacity:.7}
+section{padding:5rem 1.25rem}
+h2{margin:0 0 .4rem;font-size:clamp(2rem,5vw,3rem);font-weight:800;text-transform:uppercase;letter-spacing:-.01em}
+.sub{margin:0 0 2.2rem;color:var(--muted);font-size:1.1rem}
+.grid{display:grid;gap:1.25rem;grid-template-columns:repeat(auto-fit,minmax(230px,1fr))}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:1.6rem}
+.card h3{margin:.3rem 0 .5rem;font-size:1.3rem}
+.card p{margin:0;color:var(--muted)}
+.num{color:var(--accent);font-weight:800;font-size:.95rem;letter-spacing:.1em}
+#tickets{background:var(--bg2)}
+.card.top{border-color:var(--accent);box-shadow:0 0 36px var(--glow)}
+.price{font-size:2.6rem;font-weight:800;color:var(--accent);margin:.2rem 0}
+.card .btn{margin-top:1.2rem;width:100%}
+.about{max-width:720px;font-size:1.2rem;color:var(--muted)}
+footer{padding:2rem 1.25rem;text-align:center;color:var(--muted);border-top:1px solid var(--line)}
+.toast{position:fixed;left:50%;bottom:calc(1.5rem + env(safe-area-inset-bottom,0px));transform:translateX(-50%) translateY(20px);background:var(--accent);color:var(--ink);font-weight:800;padding:.8rem 1.4rem;border-radius:999px;opacity:0;pointer-events:none;transition:.25s;z-index:40}
+.toast.on{opacity:1;transform:translateX(-50%)}
+@media(max-width:760px){
+.in{flex-wrap:wrap}
+.links{order:3;width:100%;justify-content:space-between;gap:.5rem}
+.mol{width:92vw;right:-30%;opacity:.35}
+section{padding:3.5rem 1.25rem}
+}
+</style>
+</head>
+<body>
+<header><div class="in">
+<a class="brand" href="#home"><svg viewBox="0 0 48 48" fill="none" stroke="var(--accent)" stroke-width="2" aria-hidden="true"><ellipse cx="24" cy="24" rx="21" ry="9" transform="rotate(-35 24 24)"/><path d="M12 30l12-10 12 8M24 20V8"/><circle cx="12" cy="30" r="4" fill="var(--accent)"/><circle cx="24" cy="20" r="4" fill="var(--accent)"/><circle cx="36" cy="28" r="4" fill="var(--accent)"/><circle cx="24" cy="8" r="3" fill="var(--accent)"/></svg><span>Chaotic<br>Chemistry</span></a>
+<nav class="links"><a class="on" href="#home">Home</a><a href="#attractions">Attractions</a><a href="#tickets">Tickets</a><a href="#about">About</a></nav>
+<a class="btn sm" href="#tickets">Book Now</a>
+</div></header>
+
+<main>
+<section class="hero" id="home" style="padding:0">
+<div class="mol" aria-hidden="true">
+<b style="--w:55%;--r:213deg"></b><b style="--w:46%;--r:284deg"></b><b style="--w:38%;--r:327deg"></b><b style="--w:35%;--r:56deg"></b><b style="--w:43%;--r:154deg"></b>
+<i class="core" style="--x:38%;--y:36%;--s:40%"></i>
+<i style="--x:6%;--y:20%;--s:12%"></i><i style="--x:62%;--y:4%;--s:14%"></i><i style="--x:84%;--y:30%;--s:11%"></i><i style="--x:70%;--y:78%;--s:15%"></i><i style="--x:14%;--y:70%;--s:10%"></i>
+</div>
+<div class="wrap">
+<h1>Chaotic<span>Chemistry</span></h1>
+<p class="tag">Explore. Discover. Experience.</p>
+<a class="btn" href="#attractions">Explore Our Attractions <span aria-hidden="true">›</span></a>
+</div>
+</section>
+
+<section id="attractions"><div class="wrap">
+<h2>Attractions</h2>
+<p class="sub">Four zones, one big reaction. Touch it, mix it, watch it go.</p>
+<div class="grid">
+<article class="card"><span class="num">01</span><h3>The Reaction Lab</h3><p>Trigger colour-changing mixtures, bubbling foam and chain reactions with your own hands.</p></article>
+<article class="card"><span class="num">02</span><h3>Molecule Maze</h3><p>Walk through a giant glowing molecule and rebuild it atom by atom.</p></article>
+<article class="card"><span class="num">03</span><h3>Elements Arcade</h3><p>Hands-on games where the periodic table fights back.</p></article>
+<article class="card"><span class="num">04</span><h3>The Volatile Theatre</h3><p>Live demos, big bangs and the science behind every one of them.</p></article>
+</div>
+</div></section>
+
+<section id="tickets"><div class="wrap">
+<h2>Tickets</h2>
+<p class="sub">Pick your pass and get ready for a little chaos.</p>
+<div class="grid">
+<article class="card"><h3>Explorer</h3><div class="price">£14</div><p>Single entry to every attraction for one person.</p><button class="btn" data-book>Book</button></article>
+<article class="card top"><span class="num">MOST POPULAR</span><h3>Family</h3><div class="price">£48</div><p>Two adults and two children, all attractions included.</p><button class="btn" data-book>Book</button></article>
+<article class="card"><h3>Annual Pass</h3><div class="price">£79</div><p>Unlimited visits for a year, plus early access to new zones.</p><button class="btn" data-book>Book</button></article>
+</div>
+</div></section>
+
+<section id="about"><div class="wrap">
+<h2>About</h2>
+<p class="about">Chaotic Chemistry is a hands-on science attraction where curiosity gets a little out of hand. Every zone turns a big idea into something you can touch, mix and watch react, built for curious kids, families and anyone who still wants to know why.</p>
+</div></section>
+</main>
+
+<footer>© 2026 Chaotic Chemistry. Explore. Discover. Experience.</footer>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<script>
+document.querySelectorAll('[data-book]').forEach(function(b){b.addEventListener('click',function(){var t=document.getElementById('toast');t.textContent='Online booking is coming soon.';t.classList.add('on');clearTimeout(window._t);window._t=setTimeout(function(){t.classList.remove('on')},2400)})});
+</script>
+</body>
+</html>
